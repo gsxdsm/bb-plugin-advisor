@@ -1,0 +1,39 @@
+name: Sync Advisor upstream
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: advisor-upstream-sync
+jobs:
+  sync:
+    if: github.repository == 'gsxdsm/bb-plugin-advisor'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Merge upstream into main and lab without overwriting fork changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch --no-tags https://github.com/salemsayed/bb-plugin-advisor.git refs/heads/main
+          upstream=$(git rev-parse FETCH_HEAD)
+          for branch in main lab; do
+            git switch --detach "origin/$branch"
+            if git merge-base --is-ancestor "$upstream" HEAD; then
+              echo "$branch already contains $upstream"
+              continue
+            fi
+            if ! git merge --no-edit "$upstream"; then
+              echo "::error::Upstream merge into $branch failed. Resolve manually; no force push."
+              exit 1
+            fi
+            git push origin "HEAD:refs/heads/$branch"
+          done
