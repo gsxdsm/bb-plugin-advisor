@@ -67,13 +67,13 @@ async function loadAdvisor(
       projectId: "project-test",
       environmentId: "environment-test",
       providerId: "codex",
-      originPluginId: "advisor",
+      originPluginId: "advisor-lab",
       visibility: "hidden",
       status: "active",
     }),
   );
   const host = createFakePluginHost({
-    pluginId: "advisor",
+    pluginId: "advisor-lab",
     settings: { autoReview: false, ...storedSettings },
     sdk: {
       threads: {
@@ -232,7 +232,7 @@ END_ADVISOR_RESULT`);
     const reviewer = await harness.resolveAgentConfiguration({
       ...primaryContext,
       thread: { ...primaryContext.thread, id: "thread-advisor" },
-      origin: { kind: null, pluginId: "advisor" },
+      origin: { kind: null, pluginId: "advisor-lab" },
     });
     expect(reviewer.tools).toEqual([]);
     expect(reviewer.instructions).toBeNull();
@@ -410,7 +410,7 @@ END_ADVISOR_RESULT`;
 
 describe("advisor storage migrations", () => {
   it("preserves legacy selections and sessions while adding reasoning state", async () => {
-    const host = createFakePluginHost({ pluginId: "advisor" });
+    const host = createFakePluginHost({ pluginId: "advisor-lab" });
     const db = host.bb.storage.database();
     db.exec(`
       CREATE TABLE advisor_sessions (
@@ -1592,7 +1592,7 @@ describe("advisor session environment binding", () => {
         projectId: "project-test",
         environmentId: "environment-test",
         providerId: "codex",
-        originPluginId: "advisor",
+        originPluginId: "advisor-lab",
         visibility: "hidden",
         status: "active",
       });
@@ -4128,7 +4128,7 @@ END_ADVISOR_RESULT`,
 
 describe("advisor_review registration", () => {
   it("declares its row labels under presentation.label, not experimental_statusLabels", async () => {
-    const { bb } = createFakePluginHost({ pluginId: "advisor" });
+    const { bb } = createFakePluginHost({ pluginId: "advisor-lab" });
     const registrations: Record<string, unknown>[] = [];
     const registerTool = bb.agents.registerTool.bind(bb.agents);
     bb.agents.registerTool = ((tool: Record<string, unknown>) => {

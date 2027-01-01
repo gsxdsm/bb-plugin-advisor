@@ -52,7 +52,7 @@ import {
   type ThreadWorkRow,
 } from "./src/pending-work.js";
 
-const PLUGIN_ID = "advisor";
+const PLUGIN_ID = "advisor-lab";
 const ADVISOR_TOOL = "advisor_review";
 /** What the agent is told to do while Advisor is on for its thread. */
 const ADVISOR_POLICY = `Advisor policy: for substantial coding, debugging, refactoring, or configuration work, you MUST call ${ADVISOR_TOOL} exactly once after your implementation and checks, before your final answer. If it reports a concern or blocker, correct the work and re-verify before completing. Do not call it for greetings or simple factual conversation.`;
@@ -124,6 +124,7 @@ const REVIEWER_REQUEST_POLL_MS = 3_000;
 const THREAD_LIST_PAGE = 200;
 const NEVER_REVIEWED_ORIGIN_PLUGINS: ReadonlySet<string> = new Set([
   PLUGIN_ID,
+  "advisor",
   "composer-predictions",
   "workflows",
 ]);

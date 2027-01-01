@@ -1,5 +1,5 @@
 {
-  "name": "bb-plugin-advisor",
+  "name": "bb-plugin-advisor-lab",
   "version": "0.1.21",
   "description": "A persistent independent reviewer for bb coding threads.",
   "license": "MIT",
@@ -9,12 +9,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/salemsayed/bb-plugin-advisor.git"
+    "url": "git+https://github.com/gsxdsm/bb-plugin-advisor.git"
   },
   "bugs": {
-    "url": "https://github.com/salemsayed/bb-plugin-advisor/issues"
+    "url": "https://github.com/gsxdsm/bb-plugin-advisor/issues"
   },
-  "homepage": "https://github.com/salemsayed/bb-plugin-advisor#readme",
+  "homepage": "https://github.com/gsxdsm/bb-plugin-advisor#readme",
   "publishConfig": {
     "access": "public"
   },
@@ -47,7 +47,7 @@
     "bbPluginSdk": ">=0.6.132"
   },
   "bb": {
-    "name": "Advisor",
+    "name": "Advisor Lab",
     "description": "A persistent second-model reviewer for bb coding threads.",
     "branding": {
       "icon": "ShieldCheck"
